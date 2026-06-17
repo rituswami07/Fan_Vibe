@@ -56,7 +56,7 @@ io.on("connection", (socket) => {
   socket.on("disconnect", () => console.log("User disconnected:", socket.id));
 });
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT;
 
 // Start server first
 server.listen(PORT, "0.0.0.0", () => {
