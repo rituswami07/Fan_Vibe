@@ -56,16 +56,32 @@ io.on("connection", (socket) => {
   socket.on("disconnect", () => console.log("User disconnected:", socket.id));
 });
 
-// MongoDB
+const PORT = process.env.PORT || 5000;
+
+// Start server first
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`✅ Server running on port ${PORT}`);
+});
+
+// Connect MongoDB
+mongoose;
+// .connect(process.env.MONGO_URI, {
+//   tls: true,
+//   tlsAllowInvalidCertificates: true,
+// })
 mongoose
-  .connect(process.env.MONGO_URI, {
-    tls: true,
-    tlsAllowInvalidCertificates: true,
-  })
+  .connect(process.env.MONGO_URI)
   .then(() => {
     console.log("✅ MongoDB connected!");
-    server.listen(process.env.PORT || 5000, "0.0.0.0", () => {
-      console.log(`✅ Server running on port ${process.env.PORT || 5000}`);
-    });
   })
-  .catch((err) => console.log("❌ MongoDB error:", err));
+  .catch((err) => {
+    console.log("❌ MongoDB error:", err);
+  });
+
+process.on("uncaughtException", (err) => {
+  console.log("CRASH:", err);
+});
+
+process.on("unhandledRejection", (err) => {
+  console.log("PROMISE ERROR:", err);
+});
